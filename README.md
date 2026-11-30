@@ -32,7 +32,7 @@ See `CONTRIBUTING.md` and `SECURITY.md` before contributing.
 
 ## Reference implementation
 
-This repository also includes a minimal Python reference implementation under `src/eilo/`. It provides an OpenAI-compatible chat-completions adapter, a bounded tool-calling loop, risk-aware approvals, local SQLite memory, a tool registry, and safe calculator and UTC-time tools.
+This repository also includes a Python reference implementation under `src/eilo/`. It provides an OpenAI-compatible chat-completions adapter, a bounded tool-calling loop, risk-aware approvals, local SQLite notes and resumable chat sessions, a tool registry, and safe calculator and UTC-time tools.
 
 ### Development setup
 
@@ -48,3 +48,5 @@ ruff check --select E4,E7,E9,F .
 ```
 
 Configure `EILO_API_BASE_URL`, `EILO_API_KEY`, and `EILO_MODEL` through the local `.env` file. Never commit real credentials. The implementation intentionally does not provide arbitrary shell execution, browser/computer control, MCP transport, hosted scheduling, wallet access, or financial transaction capabilities by default; those remain documented extension points requiring separate review and authorization.
+
+Run a one-shot chat with `eilo chat "Hello"`. To persist history, pass a stable session ID with `eilo chat --session work "Hello"`; subsequent calls with the same ID resume that conversation. Start an interactive session with `eilo chat --interactive` (or `eilo chat -i --session work`) and exit with `/exit`. The generated session ID is printed when one is not supplied. Session history is stored in the configured local SQLite database (`EILO_DATABASE_PATH`) and is bounded to the latest 100 messages by default; change that bound with `EILO_CONVERSATION_HISTORY_MESSAGES`. On POSIX systems, the database file is restricted to owner-only access. This is a filesystem permission, not encryption. One-shot chats without `--session` do not persist conversation history.
