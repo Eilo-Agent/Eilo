@@ -4,12 +4,14 @@ import asyncio
 import uuid
 
 import typer
+import uvicorn
 from rich.console import Console
 
 from .agent import EiloAgent
 from .config import settings
 from .conversations import ConversationStore
 from .memory import MemoryStore
+from .provider import create_provider_app
 from .tools.basic import register_basic_tools
 from .tools.registry import ToolRegistry
 
@@ -21,6 +23,21 @@ def build_agent(conversations: ConversationStore | None = None) -> EiloAgent:
     registry = ToolRegistry()
     register_basic_tools(registry)
     return EiloAgent(tools=registry, conversations=conversations)
+
+
+@app.command()
+def serve() -> None:
+    """Start Eilo's OpenAI-compatible provider on the local machine."""
+    console.print(
+        f"Eilo provider listening at http://127.0.0.1:{settings.provider_port}/v1 "
+        "(loopback only)"
+    )
+    uvicorn.run(
+        create_provider_app(settings),
+        host="127.0.0.1",
+        port=settings.provider_port,
+        log_level="info",
+    )
 
 
 @app.command()
