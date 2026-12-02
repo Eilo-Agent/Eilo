@@ -15,3 +15,10 @@ dist/
 build/
 .coverage
 htmlcov/
+node_modules/
+
+# Foundry build outputs, external dependencies, and broadcast receipts
+out/
+cache/
+broadcast/
+lib/
