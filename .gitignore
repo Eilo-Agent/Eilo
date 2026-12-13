@@ -1,21 +1,37 @@
+# Dependencies
+node_modules/
+bower_components/
+
+# Python
 __pycache__/
 *.py[cod]
+*.pyc
+*.pyo
+*.pyd
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
 .venv/
 venv/
-.env
-.env.*
-!.env.example
+.tox/
 data/
 *.sqlite3
 *.db
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Build outputs
 dist/
 build/
+.next/
+.nuxt/
+.output/
+.turbo/
 .coverage
 htmlcov/
-node_modules/
 
 # Foundry build outputs, external dependencies, and broadcast receipts
 out/
@@ -23,29 +39,40 @@ cache/
 broadcast/
 lib/
 
-# Platform workspace (synced from agent workspace)
-node_modules/
-bower_components/
-*.pyo
-*.pyd
-.tox/
-.next/
-.nuxt/
-.output/
-.turbo/
+# Sensitive files and OS junk
 .DS_Store
 *.key
 *.pem
 secrets*
+
+# Editor/IDE
 .idea/
 .vscode/
+
+# Build artifacts and temp files
 *.log
 *.tmp
 *.bak
 *.bak.*
 .cache
+
+# Per-issue worktree root. The agents-api issue dispatcher creates a git
+# worktree per issue under runs/<issueId>; keep that subtree out of the
+# workspace's tracked state so worktree dirs never show up as untracked
+# changes in snapshots / review diffs. Committed in the initial workspace
+# commit so it is part of every diff baseline (otherwise the first issue run
+# adds it post-baseline and it surfaces as a spurious .gitignore change).
 /runs
+
+# Per-issue repo clones (GitHub & non-GitHub) and the shared bare fetch cache.
+# Same rationale as /runs — keep clone worktrees out of the workspace's tracked
+# state. agents-api also drops nested `*` .gitignores in these dirs at clone
+# time; listing them here covers them from the baseline too.
 /repos
 /.repo-cache
+
+# Quarantined stale clones (start-superbuilder.sh moves orphaned nested repos
+# here) and lifecycle/build status markers — pure bookkeeping, never the
+# agent's work.
 /.archive
 /.lifecycle

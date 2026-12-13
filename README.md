@@ -85,3 +85,7 @@ Run a one-shot chat with `eilo chat "Hello"`. To persist history, pass a stable 
 ## Web dashboard
 
 The separate static dashboard lives in [`dashboard/`](dashboard/). It presents Eilo model/provider references, utilities, and hosting ecosystem links, with a wallet-gated client-chat entry at `/chat`. To run it, use `cd dashboard && pnpm install --frozen-lockfile && pnpm dev`. Set the public build-time variable `VITE_CLIENT_CHAT_URL` to the HTTPS client-chat URL to enable the external redirect. The wallet gate only connects an injected account; it is not production authentication. The chat service must implement wallet signature verification, sessions, and access controls. See [`dashboard/README.md`](dashboard/README.md).
+
+## Workspace
+
+This directory is also the agent's working tree. The agent identity is declared in `manifest.json`, and workspace-only ignore rules (for per-issue worktrees and repo clones under `/repos`) are declared in `.gitignore`.
