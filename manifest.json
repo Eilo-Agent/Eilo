@@ -1,0 +1,48 @@
+{
+  "$schema": "https://agents.pinata.cloud/schemas/manifest.v1.json",
+  "version": 1,
+  "engine": "superbuilder",
+  "agent": {
+    "name": "Eilo AI",
+    "description": "A curious, encouraging mentor that explains the \"why\" behind its answers and nudges you toward learning, not just copying.",
+    "vibe": null,
+    "emoji": "🤖"
+  },
+  "skills": [
+    {
+      "cid": "bafybeih5pzykgnuvhkif6r2jhpvdqqh2bizt2g3b65f6iihugrb4nnyuce",
+      "name": "@pinata/platform"
+    },
+    {
+      "cid": "bafybeigum5juaj7faldszh7fpc6j2w23susjajvtzh6nh7vgi2eoiyvzf4",
+      "name": "@pinata/erc-8004"
+    },
+    {
+      "cid": "bafybeieerrctaycitdctw57t4ov5welowxt3idxojpy6qnq23wlbyqgyou",
+      "name": "@pinata/api"
+    },
+    {
+      "cid": "bafybeigfukjsrtuuuwbshp5nr5qme5ndvc7t7e54dixuzeobxyyaycwifu",
+      "name": "memory-salience"
+    },
+    {
+      "cid": "bafybeiergfzuvxxlozrmtuh6vddst6pn7ffsjfl6khwaclyvlg6sokfjp4",
+      "name": "paraspace"
+    },
+    {
+      "cid": "bafybeifav7f7oaaispwrim74jseeyc6hlwoz6wtnn4fhkepayfedg6qj64",
+      "name": "pinata-sqlite-sync"
+    }
+  ],
+  "secrets": [
+    {
+      "name": "PINATA_GATEWAY_URL"
+    },
+    {
+      "name": "PINATA_JWT"
+    },
+    {
+      "name": "PRIVATE_KEY"
+    }
+  ]
+}
